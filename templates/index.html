@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Antrian M/M/2</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --p3r-dark-blue: #0f1419;
+            --p3r-blue: #1a1f3a;
+            --p3r-medium-blue: #252b4a;
+            --p3r-bright-blue: #3a4f7a;
+            --p3r-cyan: #00d4ff;
+            --p3r-light-cyan: #00c4ef;
+            --p3r-sky-blue: #6ba3d8;
+            --p3r-light-blue: #8bb5e8;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--p3r-dark-blue) 0%, var(--p3r-blue) 50%, var(--p3r-medium-blue) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            padding: 2rem 0;
+        }
+        
+        .main-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card-custom {
+            background: linear-gradient(135deg, rgba(37, 43, 74, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            border: 2px solid var(--p3r-cyan);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+        }
+        
+        .card-header-custom {
+            background: transparent;
+            border-bottom: 2px solid var(--p3r-cyan);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card-header-custom h2 {
+            color: var(--p3r-cyan);
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .form-label {
+            color: var(--p3r-light-blue);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            background-color: rgba(15, 20, 25, 0.6);
+            border: 2px solid var(--p3r-bright-blue);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(15, 20, 25, 0.8);
+            border-color: var(--p3r-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            outline: none;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--p3r-cyan) 0%, var(--p3r-light-cyan) 100%);
+            border: none;
+            color: var(--p3r-dark-blue);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-primary-custom:hover {
+            background: linear-gradient(135deg, var(--p3r-light-cyan) 0%, var(--p3r-sky-blue) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+            color: var(--p3r-dark-blue);
+        }
+        
+        .btn-primary-custom:active {
+            transform: translateY(0);
+        }
+        
+        .alert-custom {
+            background-color: rgba(220, 53, 69, 0.2);
+            border: 2px solid #dc3545;
+            border-left: 4px solid #dc3545;
+            color: #ff6b6b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .icon-wrapper {
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="card card-custom">
+            <div class="card-header-custom">
+                <h2><i class="bi bi-calculator icon-wrapper"></i>Input Parameter Sistem Antrian M/M/2</h2>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                    <div class="alert alert-custom" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-4">
+                        <label for="kedatangan" class="form-label">
+                            <i class="bi bi-clock-history me-2"></i>Waktu antar kedatangan (menit)
+                        </label>
+                        <input type="number" 
+                               step="0.01" 
+                               min="0.01" 
+                               class="form-control" 
+                               id="kedatangan" 
+                               name="kedatangan" 
+                               required 
+                               placeholder="Contoh: 5.0">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="pelayanan" class="form-label">
+                            <i class="bi bi-person-check me-2"></i>Waktu pelayanan per pelayan (menit)
+                        </label>
+                        <input type="number" 
+                               step="0.01" 
+                               min="0.01" 
+                               class="form-control" 
+                               id="pelayanan" 
+                               name="pelayanan" 
+                               required 
+                               placeholder="Contoh: 3.0">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-custom">
+                        <i class="bi bi-calculator-fill me-2"></i>Hitung
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Perhitungan</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --p3r-dark-blue: #0f1419;
+            --p3r-blue: #1a1f3a;
+            --p3r-medium-blue: #252b4a;
+            --p3r-bright-blue: #3a4f7a;
+            --p3r-cyan: #00d4ff;
+            --p3r-light-cyan: #00c4ef;
+            --p3r-sky-blue: #6ba3d8;
+            --p3r-light-blue: #8bb5e8;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--p3r-dark-blue) 0%, var(--p3r-blue) 50%, var(--p3r-medium-blue) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            padding: 2rem 0;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .card-custom {
+            background: linear-gradient(135deg, rgba(37, 43, 74, 0.95) 0%, rgba(26, 31, 58, 0.95) 100%);
+            border: 2px solid var(--p3r-cyan);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+        }
+        
+        .card-header-custom {
+            background: transparent;
+            border-bottom: 2px solid var(--p3r-cyan);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card-header-custom h2 {
+            color: var(--p3r-cyan);
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .result-item {
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.6) 0%, rgba(37, 43, 74, 0.4) 100%);
+            border-left: 4px solid var(--p3r-cyan);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result-item:hover {
+            transform: translateX(5px);
+            border-left-color: var(--p3r-light-cyan);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .result-item strong {
+            color: var(--p3r-light-blue);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .result-value {
+            color: var(--p3r-cyan);
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+        }
+        
+        .result-unit {
+            color: var(--p3r-sky-blue);
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+        
+        .btn-back-custom {
+            background: linear-gradient(135deg, var(--p3r-cyan) 0%, var(--p3r-light-cyan) 100%);
+            border: none;
+            color: var(--p3r-dark-blue);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 2rem;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn-back-custom:hover {
+            background: linear-gradient(135deg, var(--p3r-light-cyan) 0%, var(--p3r-sky-blue) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+            color: var(--p3r-dark-blue);
+        }
+        
+        .result-icon {
+            color: var(--p3r-cyan);
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .explanation-section {
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.7) 0%, rgba(37, 43, 74, 0.5) 100%);
+            border: 2px solid var(--p3r-sky-blue);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .explanation-section h3 {
+            color: var(--p3r-cyan);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+        }
+        
+        .explanation-text {
+            color: var(--p3r-light-blue);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-style: italic;
+            line-height: 1.5;
+        }
+        
+        .accordion-custom {
+            --bs-accordion-bg: transparent;
+            --bs-accordion-border-color: var(--p3r-bright-blue);
+        }
+        
+        .accordion-item {
+            background: transparent !important;
+            border: 1px solid var(--p3r-bright-blue) !important;
+            margin-bottom: 0.75rem;
+            border-radius: 8px !important;
+            overflow: hidden;
+        }
+        
+        .accordion-button-custom {
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.6) 0%, rgba(37, 43, 74, 0.4) 100%);
+            border: none;
+            color: var(--p3r-light-blue);
+            box-shadow: none;
+        }
+        
+        .accordion-button-custom:not(.collapsed) {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(107, 163, 216, 0.1) 100%);
+            color: var(--p3r-cyan);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+        }
+        
+        .accordion-button-custom:focus {
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            border-color: var(--p3r-cyan);
+        }
+        
+        .accordion-body-custom {
+            background: rgba(15, 20, 25, 0.5);
+            color: rgba(255, 255, 255, 0.9);
+            border-top: 1px solid var(--p3r-bright-blue);
+            padding: 1.25rem;
+        }
+        
+        .accordion-body-custom p {
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-badge {
+            background: rgba(0, 212, 255, 0.2);
+            border: 1px solid var(--p3r-cyan);
+            color: var(--p3r-cyan);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        
+        .interpretation-box {
+            background: linear-gradient(135deg, rgba(15, 20, 25, 0.95) 0%, rgba(26, 31, 58, 0.9) 100%);
+            border: 2px solid var(--p3r-bright-blue);
+            border-left: 4px solid var(--p3r-cyan);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+        
+        .interpretation-box h4 {
+            color: var(--p3r-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .interpretation-item {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #ffffff !important;
+            font-size: 1rem;
+            line-height: 1.8;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .interpretation-item strong {
+            color: var(--p3r-light-blue) !important;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(139, 181, 232, 0.5);
+        }
+        
+        .interpretation-item span {
+            color: #ffffff !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .interpretation-item::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--p3r-cyan);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <div class="card card-custom">
+            <div class="card-header-custom">
+                <h2><i class="bi bi-graph-up-arrow icon-wrapper"></i>Hasil Perhitungan Sistem Antrian M/M/2</h2>
+            </div>
+            <div class="card-body">
+                <!-- Penjelasan Singkat -->
+                <div class="explanation-section">
+                    <h3><i class="bi bi-info-circle me-2"></i>Tentang Hasil Perhitungan</h3>
+                    <p class="explanation-text">
+                        Sistem antrian M/M/2 adalah model antrian dengan kedatangan Poisson (M), waktu pelayanan eksponensial (M), 
+                        dan <strong>2 server/pelayan</strong>. Hasil di bawah ini menunjukkan performa sistem antrian Anda.
+                    </p>
+                    <div class="info-badge">
+                        <i class="bi bi-lightbulb me-2"></i>Klik pada setiap parameter untuk melihat penjelasan detail
+                    </div>
+                </div>
+
+                <!-- Hasil Perhitungan dengan Penjelasan -->
+                <h3 class="mt-4 mb-3" style="color: var(--p3r-cyan);">
+                    <i class="bi bi-bar-chart-line me-2"></i>Parameter Hasil Perhitungan
+                </h3>
+
+                <div class="accordion accordion-custom" id="resultAccordion">
+                    <!-- Laju Kedatangan -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lambdaCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-arrow-down-circle result-icon"></i>Laju Kedatangan (λ)</strong>
+                                    <span class="result-value">{{ lambda_kedatangan | round(4) }}</span>
+                                    <span class="result-unit">pelanggan/menit</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="lambdaCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Laju kedatangan menunjukkan jumlah rata-rata pelanggan yang datang per menit ke sistem antrian.</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Dengan nilai <strong>{{ lambda_kedatangan | round(4) }} pelanggan/menit</strong>, berarti rata-rata setiap menit ada sekitar <strong>{{ (lambda_kedatangan * 1) | round(2) }}</strong> pelanggan yang datang ke sistem. Semakin tinggi nilai ini, semakin padat sistem antrian Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Laju Pelayanan -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#muCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-arrow-up-circle result-icon"></i>Laju Pelayanan (μ)</strong>
+                                    <span class="result-value">{{ mu_pelayanan | round(4) }}</span>
+                                    <span class="result-unit">pelanggan/menit</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="muCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Laju pelayanan menunjukkan kemampuan setiap pelayan untuk melayani pelanggan, dihitung per menit.</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Setiap pelayan dapat melayani rata-rata <strong>{{ mu_pelayanan | round(4) }} pelanggan/menit</strong>. Dengan 2 pelayan, total kapasitas pelayanan adalah <strong>{{ (mu_pelayanan * 2) | round(4) }} pelanggan/menit</strong>. Semakin tinggi nilai ini, semakin cepat pelayanan diberikan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pemanfaatan Pelayan -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rhoCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-speedometer2 result-icon"></i>Pemanfaatan Pelayan (ρ)</strong>
+                                    <span class="result-value">{{ rho | round(4) }}</span>
+                                    <span class="result-unit">({{ (rho * 100) | round(2) }}%)</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="rhoCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Pemanfaatan pelayan (utilisasi) menunjukkan seberapa sibuk pelayan dalam sistem, dinyatakan dalam persentase.</p>
+                                <p><strong>Interpretasi:</strong> 
+                                    {% if rho < 0.7 %}
+                                        Dengan nilai <strong>{{ (rho * 100) | round(2) }}%</strong>, sistem Anda <strong style="color: var(--p3r-cyan);">efisien</strong>. Pelayan tidak terlalu sibuk, sehingga waktu tunggu pelanggan relatif singkat. Sistem memiliki kapasitas cadangan yang baik.
+                                    {% elif rho < 0.9 %}
+                                        Dengan nilai <strong>{{ (rho * 100) | round(2) }}%</strong>, sistem Anda <strong style="color: var(--p3r-sky-blue);">moderat</strong>. Pelayan cukup sibuk namun masih dalam batas wajar. Perhatikan jika volume meningkat, mungkin perlu menambah pelayan.
+                                    {% else %}
+                                        Dengan nilai <strong>{{ (rho * 100) | round(2) }}%</strong>, sistem Anda <strong style="color: #ff6b6b;">sangat sibuk</strong>. Pelayan hampir penuh kapasitasnya. Pertimbangkan untuk menambah pelayan untuk mengurangi antrian.
+                                    {% endif %}
+                                </p>
+                                <p class="mb-0"><strong>Catatan:</strong> Nilai ρ harus kurang dari 1 (100%) agar sistem stabil. Jika ≥ 1, antrian akan terus bertambah panjang.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Probabilitas Sistem Kosong -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#p0Collapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-percent result-icon"></i>Probabilitas Sistem Kosong (P₀)</strong>
+                                    <span class="result-value">{{ P0 | round(4) }}</span>
+                                    <span class="result-unit">({{ (P0 * 100) | round(2) }}%)</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="p0Collapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Probabilitas bahwa tidak ada pelanggan dalam sistem (baik yang dilayani maupun yang mengantri) pada suatu waktu.</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Ada kemungkinan <strong>{{ (P0 * 100) | round(2) }}%</strong> bahwa sistem akan benar-benar kosong (tidak ada pelanggan) pada waktu tertentu. Semakin tinggi nilai ini, semakin sering pelayan menganggur. Nilai ini membantu memahami efisiensi penggunaan sumber daya.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jumlah Rata-rata dalam Sistem -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-people result-icon"></i>Jumlah Rata-rata dalam Sistem (L)</strong>
+                                    <span class="result-value">{{ L | round(4) }}</span>
+                                    <span class="result-unit">pelanggan</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="lCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Rata-rata jumlah pelanggan yang berada dalam sistem antrian secara keseluruhan, termasuk yang sedang dilayani dan yang sedang menunggu.</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Pada suatu waktu, rata-rata ada sekitar <strong>{{ L | round(2) }} pelanggan</strong> dalam sistem (sedang dilayani + mengantri). Nilai ini menunjukkan kepadatan sistem. Semakin tinggi L, semakin padat sistem antrian Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Jumlah Rata-rata dalam Antrian -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lqCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-list-ul result-icon"></i>Jumlah Rata-rata dalam Antrian (Lq)</strong>
+                                    <span class="result-value">{{ Lq | round(4) }}</span>
+                                    <span class="result-unit">pelanggan</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="lqCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Rata-rata jumlah pelanggan yang sedang menunggu dalam antrian (belum dilayani).</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Rata-rata ada <strong>{{ Lq | round(2) }} pelanggan</strong> yang sedang mengantri menunggu untuk dilayani. Ini tidak termasuk pelanggan yang sedang dilayani. Semakin rendah Lq, semakin cepat pelanggan mendapat pelayanan. Jika Lq = 0, berarti tidak ada antrian (semua langsung dilayani).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Waktu Rata-rata dalam Sistem -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#wCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-clock result-icon"></i>Waktu Rata-rata dalam Sistem (W)</strong>
+                                    <span class="result-value">{{ W | round(4) }}</span>
+                                    <span class="result-unit">menit</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="wCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Waktu total rata-rata yang dihabiskan pelanggan dalam sistem, dari masuk sampai selesai dilayani (termasuk waktu menunggu dan waktu pelayanan).</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Setiap pelanggan menghabiskan rata-rata <strong>{{ W | round(2) }} menit</strong> di sistem (menunggu + dilayani). Ini adalah waktu total yang dialami pelanggan. Semakin rendah W, semakin cepat pelanggan selesai dan pergi, sehingga kepuasan pelanggan lebih tinggi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Waktu Rata-rata dalam Antrian -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#wqCollapse">
+                                <div class="result-item" style="margin: 0; padding: 0; border: none; background: transparent; width: 100%;">
+                                    <strong><i class="bi bi-hourglass-split result-icon"></i>Waktu Rata-rata dalam Antrian (Wq)</strong>
+                                    <span class="result-value">{{ Wq | round(4) }}</span>
+                                    <span class="result-unit">menit</span>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="wqCollapse" class="accordion-collapse collapse" data-bs-parent="#resultAccordion">
+                            <div class="accordion-body accordion-body-custom">
+                                <p><strong>Penjelasan:</strong> Waktu rata-rata yang dihabiskan pelanggan untuk menunggu dalam antrian sebelum dilayani.</p>
+                                <p class="mb-0"><strong>Interpretasi:</strong> Pelanggan harus menunggu rata-rata <strong>{{ Wq | round(2) }} menit</strong> sebelum mulai dilayani. Ini adalah waktu tunggu murni (tidak termasuk waktu pelayanan). Semakin rendah Wq, semakin cepat pelanggan mendapat pelayanan setelah masuk sistem. Wq = 0 berarti tidak ada waktu tunggu (langsung dilayani).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interpretasi Keseluruhan -->
+                <div class="interpretation-box">
+                    <h4><i class="bi bi-lightbulb-fill me-2"></i>Kesimpulan & Rekomendasi</h4>
+                    <div class="interpretation-item">
+                        <strong>Efisiensi Sistem:</strong> 
+                        <span style="color: #ffffff;">
+                        {% if rho < 0.7 %}
+                            Sistem Anda <strong style="color: var(--p3r-cyan);">cukup efisien</strong> dengan pemanfaatan <strong style="color: var(--p3r-cyan);">{{ (rho * 100) | round(1) }}%</strong>. Pelayan tidak terlalu sibuk, sehingga waktu tunggu relatif singkat.
+                        {% elif rho < 0.9 %}
+                            Sistem Anda <strong style="color: var(--p3r-sky-blue);">berjalan baik</strong> dengan pemanfaatan <strong style="color: var(--p3r-sky-blue);">{{ (rho * 100) | round(1) }}%</strong>. Namun, waspada jika volume pelanggan meningkat.
+                        {% else %}
+                            Sistem Anda <strong style="color: #ff6b6b;">cukup padat</strong> dengan pemanfaatan <strong style="color: #ff6b6b;">{{ (rho * 100) | round(1) }}%</strong>. Pertimbangkan menambah pelayan untuk meningkatkan kualitas layanan.
+                        {% endif %}
+                        </span>
+                    </div>
+                    <div class="interpretation-item">
+                        <strong>Pengalaman Pelanggan:</strong> 
+                        <span style="color: #ffffff;">Pelanggan menghabiskan rata-rata <strong style="color: var(--p3r-cyan);">{{ W | round(2) }} menit</strong> di sistem, dengan waktu tunggu sekitar <strong style="color: var(--p3r-cyan);">{{ Wq | round(2) }} menit</strong> sebelum dilayani.</span>
+                    </div>
+                    <div class="interpretation-item">
+                        <strong>Kapasitas Antrian:</strong> 
+                        <span style="color: #ffffff;">Rata-rata ada <strong style="color: var(--p3r-cyan);">{{ L | round(2) }} pelanggan</strong> dalam sistem, dimana <strong style="color: var(--p3r-cyan);">{{ Lq | round(2) }} pelanggan</strong> sedang mengantri menunggu pelayanan.</span>
+                    </div>
+                    {% if rho >= 0.9 %}
+                    <div class="interpretation-item" style="color: #ffaa00;">
+                        <strong>⚠️ Rekomendasi:</strong> Sistem mendekati kapasitas penuh. Pertimbangkan menambah pelayan atau meningkatkan kecepatan pelayanan untuk mengurangi waktu tunggu dan meningkatkan kepuasan pelanggan.
+                    </div>
+                    {% endif %}
+                </div>
+
+                <a href="/" class="btn btn-back-custom">
+                    <i class="bi bi-arrow-left-circle me-2"></i>Kembali ke Input
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
